@@ -1,19 +1,19 @@
-from flask import Flask
+from flask import Flask, render_template
 import os
 
 app = Flask(__name__)
 
 @app.route('/')
 def inicio():
-    return "Bienvenido a FastDelivery – Sistema de Pedidos y Entregas a Domicilio"
+    return render_template('inicio.html')
 
 @app.route('/pedido/<cliente>')
 def pedido(cliente):
-    return f"Pedido registrado para {cliente}. Su entrega está en camino."
+    return render_template('entrega.html', cliente=cliente)
 
 @app.route('/nosotros')
 def nosotros():
-    return "FastDelivery ofrece servicio rápido y seguro de entrega a domicilio."
+    return render_template('acerca.html')
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
