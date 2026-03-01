@@ -1,29 +1,34 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
+    <meta charset="UTF-8">
     <title>FastDelivery</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
 
-    <header>
-        <h1>FastDelivery 🚚</h1>
-        <hr>
-    </header>
+    <!-- NAVBAR ROJO -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">FastDelivery 🚚</a>
 
-    <nav>
-        <a href="/">Inicio</a> |
-        <a href="/nosotros">Nosotros</a>
+            <div>
+                <a class="nav-link d-inline text-white" href="/">Inicio</a>
+                <a class="nav-link d-inline text-white" href="/nosotros">Nosotros</a>
+                <a class="nav-link d-inline text-white" href="{{ url_for('inventario') }}">Inventario</a>
+            </div>
+        </div>
     </nav>
 
-    <hr>
+    <div class="container mt-5">
+        {% block content %}
+        {% endblock %}
+    </div>
 
-    {% block content %}
-    {% endblock %}
-
-    <hr>
-
-    <footer>
-        <p>© 2025 FastDelivery - Servicio rápido y seguro</p>
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        © 2025 FastDelivery - Servicio rápido y seguro
     </footer>
 
 </body>
